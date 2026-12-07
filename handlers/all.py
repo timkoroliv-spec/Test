@@ -43,13 +43,14 @@ async def familya_hand(msg: Message, state: FSMContext):
 
 @router.message(AnketaState.yosh)
 async def yosh_hand(msg: Message, state: FSMContext):
+    global yosh5
+    yosh5 = msg.text
     if msg.text and msg.text.isdigit():
         await state.update_data(yosh=msg.text)
         await msg.answer("4. Qayerdansiz?")
         await state.set_state(AnketaState.manzil)
     else:
         await msg.answer("Yoshni faqat raqamda kiriting!")
-
 
 @router.message(AnketaState.manzil)
 async def manzil_hand(msg: Message, state: FSMContext):
@@ -70,8 +71,15 @@ async def hobby_hand(msg: Message, state: FSMContext):
     await state.update_data(hobby=msg.text)
 
     data = await state.get_data()
-
-    n = f"Ism: {data['ism']}\n"
+    yosh6 = int(yosh5)
+    n = ""
+    if yosh6 > 20:
+        n += "aka sizning:\n"
+    elif yosh6 < 20:
+        n += "uka sizning:\n"
+    else:
+        n += "dosm sizning:\n"
+    n += f"Ism: {data['ism']}\n"
     n += f"Familiya: {data['familya']}\n"
     n += f"Yosh: {data['yosh']}\n"
     n += f"Qayerdan: {data['manzil']}\n"

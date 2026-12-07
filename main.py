@@ -4,12 +4,13 @@ from config.settings import token
 from handlers.start import rt as start
 from handlers.all import router as all
 from handlers.test import router
-
+from handlers.ans import rt as ans
 
 dp = Dispatcher()
 
 async def main():
     bot = Bot(token)
+    dp.include_router(ans)
     # dp.include_router(start)
     dp.include_router(all)
 
