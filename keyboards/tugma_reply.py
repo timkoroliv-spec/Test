@@ -1,6 +1,4 @@
-
 from aiogram.types import (
-    WebAppInfo,
     KeyboardButtonRequestUsers,
     KeyboardButtonRequestChat
 )
@@ -10,53 +8,43 @@ from aiogram.utils.keyboard import ReplyKeyboardBuilder
 def tugma():
     b = ReplyKeyboardBuilder()
 
-    b.button(text="oddiy text")
-
+    # User tanlash
     b.button(
-        text="telefon",
-        request_contact=True
-    )
-
-    b.button(
-        text="lakatsiya",
-        request_location=True
-    )
-
-    b.button(
-        text="instagram",
-        web_app=WebAppInfo(
-            url="https://www.instagram.com"
-        )
-    )
-    b.button(
-        text="youtube",
-        web_app=WebAppInfo(
-            url="https://www.youtube.com"
-        )
-    )
-
-    b.button(
-        text="user",
+        text="User",
         request_users=KeyboardButtonRequestUsers(
             request_id=439,
             user_is_bot=False,
-            user_is_premium=True,
-            max_quantity=5
+            request_name=True,
+            request_username=True,
+            request_photo=True,
+            max_quantity=3
         )
     )
 
+    # Guruh tanlash
     b.button(
-        text="kanal",
+        text="Guruh",
         request_chat=KeyboardButtonRequestChat(
             request_id=440,
-            chat_is_channel=True,
-            chat_is_forum=False,
-            chat_has_username=True,
-            chat_is_created=False,
-            bot_is_member=False,
+            chat_is_channel=False,
+            request_title=True,
+            request_username=True,
+            request_photo=True
         )
     )
 
-    b.adjust(3)
+    # Kanal tanlash
+    b.button(
+        text="Kanal",
+        request_chat=KeyboardButtonRequestChat(
+            request_id=441,
+            chat_is_channel=True,
+            request_title=True,
+            request_username=True,
+            request_photo=True
+        )
+    )
+
+    b.adjust(2, 1)
 
     return b.as_markup(resize_keyboard=True)
