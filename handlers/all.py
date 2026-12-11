@@ -2,7 +2,7 @@
 from aiogram import Router, filters
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
-from state.anketa_states import AnketaState
+from states.anketa_state import AnketaState
 
 router = Router()
 
