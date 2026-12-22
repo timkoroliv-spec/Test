@@ -1,4 +1,3 @@
-
 from aiogram import Router, types, F
 
 from aiogram.types import (
@@ -13,15 +12,18 @@ from aiogram.types import (
     InlineQueryResultGame
 )
 
+
 router = Router()
+@router.message()
+async def echo(msg: types.Message):
+    # print(msg.audio.file_id)
+    print(msg.animation.file_id)
 
-
-# AUDIO
 @router.inline_query(F.query == "audio")
 async def audio(query: types.InlineQuery):
     natija = InlineQueryResultAudio(
         id="1",
-        audio_url="https://www.youtube.com/watch?t=24&v=U8VIlfvlYhM",
+        audio_url="CQACAgIAAxkBAAIC5Gsqf24MUUcH4to4oFf8muOoMI7NAAJDoAAC-AhoSTHmWLjuQINLPQQ",
         title="Ateşe Düştüm",
         performer="Mert Demir"
     )
@@ -44,8 +46,8 @@ async def contact(query: types.InlineQuery):
 async def gif(query: types.InlineQuery):
     natija = InlineQueryResultGif(
         id="3",
-        gif_url="https://example.com/rasm.gif",
-        thumbnail_url="https://example.com/rasm.jpg",
+        gif_url="CgACAgIAAxkBAAIC52sqgRZ6aoGSKbSjuE43TQaAtRmnAAIDEwAClZdISHJVtZvSGFBIPQQ",
+        thumbnail_url="CgACAgIAAxkBAAIC52sqgRZ6aoGSKbSjuE43TQaAtRmnAAIDEwAClZdISHJVtZvSGFBIPQQ",
         title="GIF animatsiya"
     )
     await query.answer([natija], cache_time=1)
@@ -55,8 +57,8 @@ async def gif(query: types.InlineQuery):
 async def mpeg4(query: types.InlineQuery):
     natija = InlineQueryResultMpeg4Gif(
         id="4",
-        mpeg4_url="https://example.com/video.mp4",
-        thumbnail_url="https://example.com/rasm.jpg",
+        mpeg4_url="CgACAgIAAxkBAAIC72sqm9ziBYhj32IeM88_e9Jf6HiMAAIoUQACheuQShcgM-d-3QsyPQQ",
+        thumbnail_url="CgACAgIAAxkBAAIC72sqm9ziBYhj32IeM88_e9Jf6HiMAAIoUQACheuQShcgM-d-3QsyPQQQ",
         title="MP4 animatsiya"
     )
     await query.answer([natija], cache_time=1)
@@ -89,7 +91,7 @@ async def venue(query: types.InlineQuery):
 async def voice(query: types.InlineQuery):
     natija = InlineQueryResultVoice(
         id="7",
-        voice_url="https://example.com/voice.ogg",
+        voice_url="AwACAgQAAxkBAAIC6Wsqmccy8z0Sg1_P8NwmDdveScd2AAJBCgACUesMU2Ycd5UoQb5rPQQ",
         title="Ovozli xabar"
     )
     await query.answer([natija], cache_time=1)
@@ -99,9 +101,10 @@ async def voice(query: types.InlineQuery):
 async def video(query: types.InlineQuery):
     natija = InlineQueryResultVideo(
         id="8",
-        video_url="https://youtu.be/oknbs_8xkl8?si=-krrQAADIPLtBZkA",
+        video_url="https://file-examples.com/storage/fe407b7cbb6b28b86978f0e/2017/04/file_example_MP4_480_1_5MG.mp4",
         mime_type="video/mp4",
-        thumbnail_url="https://youtu.be/oknbs_8xkl8?si=-krrQAADIPLtBZkA",
+        # thumbnail_url="https://file-examples.com/storage/fe407b7cbb6b28b86978f0e/2017/04/file_example_MP4_480_1_5MG.mp4",
+        thumbnail_url="https://commons.wikimedia.org/wiki/File:Yoqimtoy_mushuk.jpg",
         title="Mening videom"
     )
 
@@ -113,11 +116,10 @@ async def video(query: types.InlineQuery):
     await query.answer([natija], cache_time=1)
 
 
-@router.inline_query(F.query == "game")
-async def game(query: types.InlineQuery):
-    natija = InlineQueryResultGame(
-        id="9",
-        game_short_name="my_game"
-    )
-    await query.answer([natija], cache_time=1)
-
+# @router.inline_query(F.query == "game")
+# async def game(query: types.InlineQuery):
+#     natija = InlineQueryResultGame(
+#         id="9",
+#         game_short_name="my_game"
+#     )
+#     await query.answer([natija], cache_time=1)
