@@ -5,12 +5,12 @@ def kanal_tugma():
 
     btn.button(
         text="1-kanalga a'zo bo'lish",
-        url="https://t.me/+IPZwYYFK7rM4YjZi"
+        url="https://t.me/Mrlikeecom"
     )
 
     btn.button(
         text="2-kanalga a'zo bo'lish",
-        url="https://t.me/ekrjfjnjkelr34u9834"
+        url="https://t.me/test232e"
     )
 
     btn.button(
