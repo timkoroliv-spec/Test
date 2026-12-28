@@ -2,7 +2,7 @@ import asyncio, logging
 from aiogram import Bot, Dispatcher
 from config.settings import token
 from handlers.test import rt
-from handlers.doc import router as doc
+from handlers.doc import rt as doc
 dp = Dispatcher()
 
 async def main():
